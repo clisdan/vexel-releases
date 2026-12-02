@@ -1,7 +1,7 @@
 /* Vexel Web service worker: keeps the whole app in the browser so it opens and runs with no internet.
    Generated at build time: the cache name and file list below are filled in by vite.config.ts. */
-const CACHE = 'vexel-web-0.3.9-103ad58195';
-const ASSETS = ["./","./index.html","./apple-touch-icon.png","./assets/EULA-DTW5hzKd.js","./assets/Highlights-BarI-Dpe.js","./assets/NOTICES-WEB-BS_VjAdl.js","./assets/csv-DuRIujWx.js","./assets/index-Bv9yeKBw.css","./assets/index-Csbzde9i.js","./assets/print-C_euKmAO.js","./assets/report-BLfCiTSf.js","./assets/tauri-stub-ChMuCyMX.js","./assets/worker-c79xu7XF.js","./assets/xlsx-CvmReTta.js","./assets/zip-DpVAJ4Nf.js","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
+const CACHE = 'vexel-web-0.3.10-cb865b7bf8';
+const ASSETS = ["./","./index.html","./apple-touch-icon.png","./assets/EULA-DTW5hzKd.js","./assets/Highlights-B0Hn0HaP.js","./assets/NOTICES-WEB-BS_VjAdl.js","./assets/csv-DuRIujWx.js","./assets/index-B0MdaUQa.js","./assets/index-BcHrX4o5.css","./assets/print-C_euKmAO.js","./assets/report-DQN7DSRS.js","./assets/tauri-stub-ChMuCyMX.js","./assets/worker-c79xu7XF.js","./assets/xlsx-CvmReTta.js","./assets/zip-DpVAJ4Nf.js","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
   // Download every file of this version before it can take over.
