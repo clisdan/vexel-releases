@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vexel: fair court rotation for open play</title>
-<meta name="description" content="Vexel rotates players onto courts so everyone gets equal games, fair waits and balanced teams. For pickleball, badminton, padel, tennis and any singles or doubles court sport. Try it free in your browser, or install the Windows app for the full offline experience.">
+<meta name="description" content="Vexel rotates players onto courts so everyone gets equal games, fair waits and balanced teams. For pickleball, badminton, padel, tennis and any singles or doubles court sport. Try it free in your browser.">
 <meta property="og:title" content="Vexel: fair court rotation for open play">
 <meta property="og:description" content="Equal games, fair waits and balanced teams for open play and club nights. Try it free in your browser.">
 <meta property="og:image" content="img/board.webp">
@@ -185,6 +185,8 @@
   .gx .final .note2 span{opacity:.5;margin:0 6px}
   .gx .final .note2 b{font-weight:500;white-space:nowrap}
   .gx .webreq{max-width:760px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--muted)}
+  .gx .win.android{margin-top:36px}
+  .gx .win + .win{margin-top:16px}
   .gx .win{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:36px;padding:28px 32px;border-radius:20px;background:#f6f7f6;border:1px solid var(--line)}
   .gx .win .wi{width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
   .gx .win .t{flex:1 1 340px}
@@ -270,13 +272,27 @@
   .gx .final .btn.primary{border-radius:6px}
   @media (max-width:900px){.hx .band{display:none}}
   @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+  /* Closing panel: retro comic (red panel, halftone dots, starburst) */
+  .gx .final{background:var(--red);border:3px solid #111;border-radius:10px;box-shadow:10px 10px 0 #111;padding:84px 40px 76px;overflow:hidden}
+  .gx .final::after{content:"";left:0;right:0;top:0;bottom:0;height:auto;transform:none;opacity:.22;background:radial-gradient(#111 1.6px,transparent 1.8px) 0 0/14px 14px;-webkit-mask-image:linear-gradient(160deg,transparent 35%,#000 100%);mask-image:linear-gradient(160deg,transparent 35%,#000 100%)}
+  .gx .final h2{color:#fff;text-shadow:4px 4px 0 #111;-webkit-text-stroke:1.5px #111;paint-order:stroke fill;letter-spacing:-.01em}
+  .gx .final .lead2{color:#fff;font-weight:600}
+  .gx .final .btn.primary{background:var(--amber);color:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:6px}
+  .gx .final .btn.primary:hover{background:#ffc533;transform:translate(-1px,-1px);box-shadow:6px 6px 0 #111}
+  .gx .final .note2{color:#fff}
+  .gx .final .note2 span{opacity:.8}
+  .gx .final .burst{position:absolute;top:22px;right:30px;width:118px;height:118px;display:grid;place-items:center;transform:rotate(12deg);z-index:2}
+  .gx .final .burst::before{content:"";position:absolute;inset:0;background:#111;clip-path:polygon(50% 0,61% 18%,82% 9%,80% 31%,100% 38%,85% 54%,98% 73%,76% 76%,72% 98%,54% 86%,36% 100%,30% 78%,8% 80%,15% 60%,0 44%,19% 33%,14% 11%,36% 18%);transform:translate(4px,4px)}
+  .gx .final .burst::after{content:"";position:absolute;inset:0;background:var(--amber);clip-path:polygon(50% 0,61% 18%,82% 9%,80% 31%,100% 38%,85% 54%,98% 73%,76% 76%,72% 98%,54% 86%,36% 100%,30% 78%,8% 80%,15% 60%,0 44%,19% 33%,14% 11%,36% 18%)}
+  .gx .final .burst b{position:relative;z-index:1;font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;font-size:22px;line-height:1;color:#111;text-align:center}
+  @media (max-width:700px){.gx .final{padding:96px 22px 56px}.gx .final .burst{width:92px;height:92px;top:14px;right:14px}.gx .final .burst b{font-size:17px}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Vexel</a>
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffb000" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Vexel</a>
     <nav class="links">
       <a href="#features">Features</a>
       <a href="#look">See it</a>
@@ -373,7 +389,7 @@
         <div class="card">
           <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
           <h3>Keeps working if the internet drops</h3>
-          <p>Open Vexel once and it keeps running even if the Wi-Fi gets cut mid-session. The Windows app goes further and runs fully offline from the start. No account needed. Everything is saved as you go, every action can be undone, and you can export a spreadsheet to finish on paper anytime.</p>
+          <p>Open Vexel once and it keeps running even if the Wi-Fi gets cut mid-session. No account needed. Everything is saved as you go, every action can be undone, and you can export a spreadsheet to finish on paper anytime.</p>
         </div>
         <div class="card" style="grid-column:1/-1">
           <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
@@ -401,7 +417,7 @@
           </div>
         </div>
         <div class="row flip">
-          <div class="media narrow"><img loading="lazy" src="img/upnext.webp" width="680" height="656" alt="Up next panel with games played, games sat out and games behind"></div>
+          <div class="media narrow"><img loading="lazy" src="img/upnext.webp" width="425" height="790" alt="Up next panel with games played, games sat out and games behind"></div>
           <div>
             <h3>Everyone can see why they're next</h3>
             <p>The Up next list shows games played, games sat out and how far behind each player is. The order is clearly fair, so nobody has to argue about it.</p>
@@ -428,19 +444,19 @@
         <p class="sub">Injury, early exit or a quick break: handle it in a couple of taps, even in the middle of a game.</p>
         <div class="opt-grid">
           <figure>
-            <div class="media"><img loading="lazy" src="img/menu.webp" width="680" height="704" alt="Menu on a player: Substitute, Leave now, Pause now, Player details"></div>
+            <div class="media"><img loading="lazy" src="img/menu.webp" width="581" height="544" alt="Menu on a player: Substitute, Leave now, Pause now, Player details"></div>
             <figcaption><b>Player menu</b>Tap a name on a court: substitute, leave now, pause now or see details.</figcaption>
           </figure>
           <figure>
-            <div class="media"><img loading="lazy" src="img/substitute.webp" width="900" height="942" alt="Substitute dialog with the next player in line suggested"></div>
+            <div class="media"><img loading="lazy" src="img/substitute.webp" width="700" height="846" alt="Substitute dialog with the next player in line suggested"></div>
             <figcaption><b>Substitute mid-game</b>Vexel suggests who's next in line, or you pick anyone. The player coming off goes back to waiting, or leaves or takes a break.</figcaption>
           </figure>
           <figure>
-            <div class="media"><img loading="lazy" src="img/leave.webp" width="900" height="775" alt="Leaving now dialog: bring in a substitute, play on short-handed, or cancel the game"></div>
+            <div class="media"><img loading="lazy" src="img/leave.webp" width="700" height="601" alt="Leaving now dialog: bring in a substitute, play on short-handed, or cancel the game"></div>
             <figcaption><b>Someone has to leave?</b>Bring in a substitute, play on short-handed or cancel the game. It counts for whoever plays more than half of it.</figcaption>
           </figure>
           <figure>
-            <div class="media tall"><img loading="lazy" src="img/drawer.webp" width="600" height="1364" alt="Player details: games, sat out, wins and losses, level and actions"></div>
+            <div class="media tall"><img loading="lazy" src="img/drawer.webp" width="550" height="1000" alt="Player details: games, sat out, wins and losses, level and actions"></div>
             <figcaption><b>Player details</b>Games played, time sat out, wins and losses, skill level, and "Why is this player here in the line?"</figcaption>
           </figure>
         </div>
@@ -453,7 +469,7 @@
       <h2>Up and running in a minute</h2>
       <p class="sub">No account, no credit card, no setup calls.</p>
       <div class="steps" style="text-align:left">
-        <div class="step"><h3>Open Vexel</h3><p>Try it in your browser: nothing to install and no account. Want it fully offline? Get the Windows app below.</p></div>
+        <div class="step"><h3>Open Vexel</h3><p>Try it in your browser: nothing to install and no account. Add it to your home screen and it works like an app.</p></div>
         <div class="step"><h3>Set up the session</h3><p>Pick the sport, the number of courts and the time. Add or check in your players.</p></div>
         <div class="step"><h3>Press start</h3><p>Vexel fills the courts. When a game ends, tap who won and the next game is ready.</p></div>
       </div>
@@ -463,6 +479,7 @@
   <section id="get" class="gx">
     <div class="wrap">
       <div class="final">
+        <span class="burst" aria-hidden="true"><b>FREE!</b></span>
         <h2>Try Vexel at your next session.</h2>
         <p class="lead2">Vexel is free while in beta. Open it in your browser and run your night.</p>
         <a class="btn primary" href="app/" data-goatcounter-click="try-free-bottom" data-goatcounter-title="Try for free (bottom)">Try for free &rarr;</a>
@@ -470,14 +487,13 @@
       </div>
       <p class="webreq"><b>Vexel Web</b> works in any modern browser on a Mac, iPad, iPhone, Android, Chromebook or PC. <b>Open it once with internet and it keeps working even if the Wi-Fi or internet gets cut.</b> For the best experience, add it to your Dock or home screen (Safari: Share → Add to Dock / Add to Home Screen; Chrome: Install app). Your sessions stay in that browser on that device, so download a backup from Settings now and then.</p>
 
-      <div class="win">
-        <div class="wi"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="3" width="8" height="7.5" fill="#101828"/><rect x="11.5" y="3" width="8.5" height="7.5" fill="#101828"/><rect x="2" y="12" width="8" height="7" fill="#101828"/><rect x="11.5" y="12" width="8.5" height="7" fill="#101828"/></svg></div>
+      <div class="win android">
+        <div class="wi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
         <div class="t">
-          <h3>Vexel for Windows</h3>
-          <p>Want the full offline experience on Windows? Install the app. It runs entirely on your laptop with no internet needed. Windows 10 or 11 (64-bit), updates install automatically when you're online.</p>
-          <p class="small">If Windows shows "Windows protected your PC", click <b>More info → Run anyway</b>.</p>
+          <h3>Vexel for Android</h3>
+          <p>Coming soon to Google Play. Want it first? Join the test group: send us the Gmail address you use on your Android phone and we'll send you an invite.</p>
         </div>
-        <a class="btn dark" href="https://github.com/clisdan/vexel-releases/releases/latest" data-goatcounter-click="download-windows" data-goatcounter-title="Download for Windows">Download for Windows</a>
+        <a class="btn primary" href="mailto:playvexel@gmail.com?subject=Vexel%20Android%20tester&amp;body=Please%20add%20me%20to%20the%20Vexel%20Android%20test.%20My%20Gmail%3A%20" data-goatcounter-click="android-tester" data-goatcounter-title="Join the Android test">Join the Android test</a>
       </div>
 
       <div class="reach">
@@ -495,7 +511,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Vexel · <a href="mailto:playvexel@gmail.com">playvexel@gmail.com</a> · We count visits anonymously, no cookies.</span>
-    <span><a href="app/">Try for free</a> · <a href="#features">Features</a> · <a href="https://github.com/clisdan/vexel-releases/releases/latest">Windows app</a> · <a href="privacy/">Privacy</a></span>
+    <span><a href="app/">Try for free</a> · <a href="#features">Features</a> · <a href="privacy/">Privacy</a></span>
   </div>
 </footer>
 
