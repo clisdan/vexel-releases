@@ -10,7 +10,7 @@
 <meta property="og:image" content="img/board.webp">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Archivo+Black&display=swap">
 <style>
   :root {
     --bg: #ffffff; --soft: #f5f7f6; --line: #e4e8e6; --ink: #101814; --muted: #5b6661;
@@ -202,13 +202,81 @@
   .gx .reach .mail{font-size:18px;font-weight:700;color:#027a48;text-decoration:underline;text-underline-offset:4px;word-break:break-all}
   .gx .reach .mail:hover{color:#039855}
   @media (max-width:900px){.gx .reach{padding:22px}}
+
+  /* ===== Theme v3: match the Vexel app (cream, ink outlines, hard shadows, Archivo) ===== */
+  :root{--bg:#fff6d6;--soft:#ffefb8;--line:#111;--ink:#111;--muted:#3d3a30;--green:#177a34;--green-dark:#0f5c26;--green-soft:#e3f5e7;
+    --red:#d90f2a;--red-dark:#b00c22;--red-soft:#ffe0e4;--blue:#1546d6;--blue-soft:#dce6ff;--amber:#ffb000;--amber-soft:#ffe7b0;
+    --hard:4px 4px 0 #111;--radius:6px;font-family:"Archivo","Segoe UI",system-ui,sans-serif;background:var(--bg)}
+  body{background:var(--bg)}
+  h1,h2,.hx h1,.brand,.cmp h3,.step::before{font-family:"Archivo Black","Archivo",system-ui,sans-serif;font-weight:400;letter-spacing:-.01em}
+  h3{font-weight:800}
+  a{color:var(--red-dark)}
+  header.top{background:rgba(255,246,214,.94);border-bottom:2px solid #111}
+  .brand .mark{width:30px;height:30px;border-radius:6px;background:var(--red);border:2px solid #111;box-shadow:2px 2px 0 #111;display:grid;place-items:center}
+  nav.links a{color:#111;font-weight:600}
+  .btn{border:2px solid #111;border-radius:6px;font-weight:800;box-shadow:var(--hard);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #111}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+  .btn.primary,.hx .btn.primary{background:var(--red);color:#fff;border-radius:6px;box-shadow:var(--hard)}
+  .btn.primary:hover,.hx .btn.primary:hover{background:var(--red-dark);transform:translate(-1px,-1px)}
+  .btn.ghost,.btn.dark,.gx .btn.dark{background:#fff;color:#111;border-radius:6px}
+  .btn.ghost:hover,.gx .btn.dark:hover{background:var(--amber-soft);border-color:#111}
+  /* hero */
+  .hx{background:var(--bg);font-family:inherit}
+  .hx .band{background:repeating-linear-gradient(110deg,var(--amber) 0 140px,#ffd24d 140px 280px);opacity:1;border-bottom:3px solid #111}
+  .hx .pill{background:#fff;border:2px solid #111;color:#111;border-radius:999px;box-shadow:2px 2px 0 #111}
+  .hx .pill i{background:var(--red)}
+  .hx .lead,.hx .note{color:var(--muted)}
+  .hx .wifi{border:2px solid #111;border-radius:6px;box-shadow:var(--hard);background:#fff}
+  .hx .wifi svg{color:var(--green)}
+  .hx .frame{border:3px solid #111;border-radius:8px;box-shadow:8px 8px 0 #111}
+  .hx .frame .bar{background:var(--amber-soft);border-bottom:2px solid #111}
+  .hx .frame .bar span{background:#111}
+  .hx .built{color:#111}.hx .built small{color:var(--muted)}
+  /* sections */
+  section.alt{background:#fff;border-top:2px solid #111;border-bottom:2px solid #111}
+  .kicker{color:var(--red)}
+  .sub,.req{color:var(--muted)}
+  .cmp{border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .cmp.bad{background:var(--red-soft);border-color:#111}
+  .cmp.good{background:var(--green-soft);border-color:#111;box-shadow:var(--hard)}
+  .cmp.bad h3{color:var(--red-dark)}.cmp.good h3{color:var(--green)}
+  .cmp li{color:#2b2920}
+  .cmp.bad li::before{background:var(--red);color:#fff}
+  .cmp.good li::before{background:var(--green);color:#fff}
+  .card,.step,.panel{background:#fff;border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .card p,.step p{color:#3d3a30}
+  .card .ic{background:var(--amber-soft);color:#111;border:2px solid #111;border-radius:6px}
+  .step::before{background:var(--red);color:#fff;border:2px solid #111;border-radius:6px}
+  .media,.opt-grid .media{border:2px solid #111;border-radius:var(--radius);box-shadow:6px 6px 0 #111}
+  .row p,.row ul,.opt-grid figcaption{color:#3d3a30}
+  .sports span{background:#fff;border:2px solid #111;color:#111;font-weight:600}
+  .tag.good{background:var(--green-soft);color:var(--green)}
+  /* closing */
+  .gx{background:var(--bg)}
+  .gx .final{background:#111;border:3px solid #111;border-radius:10px;box-shadow:8px 8px 0 var(--red)}
+  .gx .final::after{background:repeating-linear-gradient(110deg,var(--amber) 0 120px,#ffd24d 120px 240px);opacity:1}
+  .gx .final .btn.primary{box-shadow:4px 4px 0 #fff;border-color:#fff}
+  .gx .webreq{color:var(--muted)}
+  .gx .win{background:#fff;border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .gx .win .wi{border:2px solid #111;border-radius:6px}
+  .gx .reach{background:var(--amber-soft);border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .gx .reach .ci{border:2px solid #111;border-radius:6px}
+  .gx .reach .ci svg{stroke:#111}
+  .gx .reach .mail{color:#111}
+  .gx .reach .mail:hover{color:var(--red)}
+  footer{border-top:2px solid #111;color:#3d3a30}
+  footer a{color:#111}
+  .gx .final .btn.primary{border-radius:6px}
+  @media (max-width:900px){.hx .band{display:none}}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><img src="img/icon.png" alt="">Vexel</a>
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Vexel</a>
     <nav class="links">
       <a href="#features">Features</a>
       <a href="#look">See it</a>
