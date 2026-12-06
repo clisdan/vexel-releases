@@ -1,0 +1,5 @@
+# Cloudflare redirects for playvexel.app (ignored by GitHub Pages).
+# The app stays at its current address until a tested "move my data" exists: everyone's saved sessions and
+# players belong to that address, so sending people anywhere else would look like their data was lost.
+/app      https://clisdan.github.io/vexel-releases/app/        302
+/app/*    https://clisdan.github.io/vexel-releases/app/:splat  302

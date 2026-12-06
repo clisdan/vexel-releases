@@ -1,4 +1,0 @@
-# Cloudflare Pages redirects (ignored by GitHub Pages).
-# The app lives on its own subdomain; until web.playvexel.app is live, send /app/ to the current live app.
-/app      https://beta.playvexel.app/        302
-/app/*    https://beta.playvexel.app/:splat  302

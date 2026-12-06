@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexel: fair court rotation for open play</title>
+<meta name="description" content="Vexel rotates players onto courts so everyone gets equal games, fair waits and balanced teams. For pickleball, badminton, padel, tennis and any singles or doubles court sport. Try it free in your browser.">
+<meta property="og:title" content="Vexel: fair court rotation for open play">
+<meta property="og:description" content="Equal games, fair waits and balanced teams for open play and club nights. Try it free in your browser.">
+<meta property="og:image" content="https://playvexel.app/img/board.webp">
+<meta property="og:url" content="https://playvexel.app/">
+<link rel="canonical" href="https://playvexel.app/">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Archivo+Black&display=swap">
+<style>
+  :root {
+    --bg: #ffffff; --soft: #f5f7f6; --line: #e4e8e6; --ink: #101814; --muted: #5b6661;
+    --green: #12b76a; --green-dark: #0b8a4f; --green-soft: #e8f8ef; --radius: 14px;
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  nav.links { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+  nav.links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.links a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--green); color: #fff; }
+  .btn.primary:hover { background: var(--green-dark); }
+  .btn.ghost { border-color: var(--line); color: var(--ink); background: #fff; }
+  .btn.ghost:hover { border-color: #c9d1cd; }
+  .btn.small { padding: 8px 14px; font-size: 14px; }
+  nav.links .btn.primary { color: #fff; }
+
+  .hero { padding: 72px 0 40px; text-align: center; background: linear-gradient(180deg, var(--green-soft) 0%, #fff 70%); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--green-dark); background: #fff; border: 1px solid #cdeedd; padding: 5px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; letter-spacing: -.02em; margin: 18px auto 16px; max-width: 860px; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .shot { margin: 48px auto 0; max-width: 1040px; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgba(16,24,20,.28); overflow: hidden; background: #fff; }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 80px 0; }
+  section.alt { background: var(--soft); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.015em; line-height: 1.15; margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0 0 40px; }
+  .center { text-align: center; } .center .sub { margin-left: auto; margin-right: auto; }
+
+  .problem { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .problem div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; color: var(--muted); }
+  .problem b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+  .tag.bad { background: #fff1ee; color: #b42318; }
+  .tag.good { background: var(--green-soft); color: var(--green-dark); }
+  .problem div.bad { background: #fffaf9; border-color: #f6d4cf; }
+  .problem .fix { display: block; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #f0c9c3; color: var(--green-dark); font-weight: 600; font-size: 15.5px; }
+  .problem .fix::before { content: "✓ "; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+  .cmp { border-radius: 16px; padding: 26px; border: 1px solid var(--line); background: #fff; }
+  .cmp.bad { background: #fffaf9; border-color: #f6d4cf; }
+  .cmp.good { background: #f3fcf7; border-color: #bfe9d2; }
+  .cmp h3 { margin: 0 0 14px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .cmp.bad h3 { color: #b42318; }
+  .cmp.good h3 { color: var(--green-dark); }
+  .cmp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .cmp li { position: relative; padding-left: 30px; color: var(--muted); font-size: 16px; }
+  .cmp li b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
+  .cmp li::before { position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .cmp.bad li::before { content: "✕"; background: #fde4df; color: #b42318; }
+  .cmp.good li::before { content: "✓"; background: #d1f0e0; color: var(--green-dark); }
+  .kicker { display: block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b42318; margin-bottom: 10px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card .ic { width: 42px; height: 42px; border-radius: 10px; background: var(--green-soft); color: var(--green-dark); display: grid; place-items: center; margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .gallery { display: grid; gap: 56px; }
+  .row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center; }
+  .row.flip { grid-template-columns: 1fr 1.6fr; }
+  .media.narrow { max-width: 420px; justify-self: center; }
+  .row.flip .media { order: 2; }
+  .media { border-radius: 14px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 18px 40px -22px rgba(16,24,20,.25); background: #fff; }
+  .media img { display: block; width: 100%; height: auto; }
+  .row h3 { font-size: 24px; margin: 0 0 10px; letter-spacing: -.01em; }
+  .row p { color: var(--muted); margin: 0 0 10px; font-size: 16.5px; }
+  .row ul { margin: 0; padding-left: 20px; color: var(--muted); }
+  .row li { margin: 4px 0; }
+
+  .options { margin-top: 72px; }
+  .options h3 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .options .sub { margin-bottom: 28px; }
+  .opt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 32px; align-items: start; max-width: 960px; }
+  .opt-grid figure { margin: 0; }
+  .opt-grid .media.tall { max-width: 340px; }
+  .opt-grid figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
+  .opt-grid figcaption b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); }
+
+  .get { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: stretch; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+  .panel h3 { margin: 0 0 10px; font-size: 20px; }
+  .panel ol { margin: 0 0 18px; padding-left: 20px; color: var(--muted); }
+  .panel li { margin: 8px 0; }
+  .panel code { background: var(--soft); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 14px; color: var(--ink); }
+  .contact { display: flex; flex-direction: column; gap: 10px; }
+  .contact .btn { justify-content: center; }
+  .req { font-size: 14px; color: var(--muted); margin-top: 16px; }
+  .sports { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .sports span { font-size: 14px; background: #fff; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+
+  @media (max-width: 860px) {
+    nav.links a:not(.btn) { display: none; }
+    .problem, .features, .steps, .get, .compare { grid-template-columns: 1fr; }
+    .row, .row.flip { grid-template-columns: 1fr; gap: 20px; }
+    .opt-grid { grid-template-columns: 1fr; }
+    .row.flip .media { order: 0; }
+    section { padding: 60px 0; }
+    .hero { padding-top: 48px; }
+  }
+
+  /* Hero v2 (Stripe-inspired) */
+  .hx{position:relative;overflow:hidden;padding:72px 0 0;font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;background:#fff}
+  .hx .band{position:absolute;left:42%;top:-300px;width:95%;height:820px;transform:skewY(-12deg);transform-origin:top left;background:linear-gradient(110deg,#12b76a 0%,#6ce9a6 30%,#d1fadf 55%,#a4bcfd 82%,#e0eaff 100%);opacity:.9;animation:hxdrift 16s ease-in-out infinite;pointer-events:none}
+  .hx-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+  .hx .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid #cdeedd;font-size:13px;font-weight:600;color:#027a48}
+  .hx .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:hxpulse 2.4s ease-out infinite}
+  .hx h1{font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.045em;margin:20px 0 0;max-width:none;font-weight:700}
+  .hx .lead{text-align:left;margin:18px 0 0;max-width:540px;color:#475467}
+  .hx .cta{justify-content:flex-start;margin-top:32px}
+  .hx .btn.primary{border-radius:999px;min-height:48px;padding:0 26px;box-shadow:0 10px 24px -10px rgba(18,183,106,.7);transition:transform .18s ease,background .18s ease}
+  .hx .btn.primary:hover{transform:translateY(-1px)}
+  .hx .note{margin-top:14px}
+  .hx .wifi{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink)}
+  .hx .wifi svg{flex:none;color:#027a48}
+  .hx .frame{border-radius:16px;border:1px solid #cfd4d1;background:#fff;overflow:hidden;box-shadow:0 50px 100px -30px rgba(16,24,40,.35),0 20px 40px -20px rgba(16,24,40,.25);transform:perspective(1600px) rotateY(-8deg) rotateX(3deg);animation:hxfloat 8s ease-in-out infinite}
+  .hx .frame .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#f6f7f6;border-bottom:1px solid var(--line)}
+  .hx .frame .bar span{width:10px;height:10px;border-radius:50%;background:#d0d5dd}
+  .hx .frame .bar em{margin-left:10px;font-style:normal;font-size:12px;font-weight:600;color:#475467}
+  .hx .frame img{display:block;width:100%;height:auto}
+  .hx .built{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;padding:64px 0 56px;color:#344054}
+  .hx .built small{font-size:14px;color:#475467}
+  .hx .built b{font-size:22px;letter-spacing:-.03em}
+  .hx .fu{animation:hxup .8s cubic-bezier(.2,.7,.2,1) both}
+  .hx .d1{animation-delay:.08s}.hx .d2{animation-delay:.18s}.hx .d3{animation-delay:.3s}.hx .d4{animation-delay:.42s}
+  @keyframes hxup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes hxdrift{0%,100%{transform:skewY(-12deg) translateX(0)}50%{transform:skewY(-12deg) translateX(-34px)}}
+  @keyframes hxfloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  @keyframes hxpulse{0%{box-shadow:0 0 0 0 rgba(18,183,106,.55)}70%{box-shadow:0 0 0 8px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
+  @media (max-width:900px){
+    .hx{padding-top:40px}
+    .hx-grid{grid-template-columns:1fr}
+    .hx .band{left:20%;top:-420px;opacity:.45}
+    .hx .frame{transform:none}
+    .hx .built{gap:10px 24px;padding:44px 0}
+    .hx .built b{font-size:19px}
+  }
+  @media (max-width:520px){.hx .cta .btn{width:100%;justify-content:center}}
+  @media (prefers-reduced-motion:reduce){.hx .fu,.hx .band,.hx .frame,.hx .pill i{animation:none}}
+
+  /* Closing section v2 (Stripe-inspired) */
+  .gx{padding:96px 0;background:#fff;font-family:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+  .gx .final{position:relative;overflow:hidden;border-radius:28px;background:#101828;padding:80px 40px 150px;text-align:center;color:#fff}
+  .gx .final::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-150px;height:240px;transform:skewY(-6deg);background:linear-gradient(110deg,#12b76a,#6ce9a6 45%,#a4bcfd);opacity:.85;pointer-events:none}
+  .gx .final>*{position:relative;z-index:1}
+  .gx .final h2{color:#fff;font-size:clamp(30px,4.2vw,48px);line-height:1.06;letter-spacing:-.04em;max-width:680px;margin:0 auto}
+  .gx .final .lead2{font-size:18px;color:#d0d5dd;margin:16px auto 0;max-width:520px}
+  .gx .final .btn.primary{margin-top:28px;border-radius:999px;min-height:54px;padding:0 32px;box-shadow:0 10px 24px -10px rgba(18,183,106,.8);transition:transform .18s ease,background .18s ease}
+  .gx .final .btn.primary:hover{transform:translateY(-1px)}
+  .gx .final .note2{margin:16px 0 0;font-size:15px;font-weight:500;color:#ffffff}
+  .gx .final .note2 span{opacity:.5;margin:0 6px}
+  .gx .final .note2 b{font-weight:500;white-space:nowrap}
+  .gx .webreq{max-width:760px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--muted)}
+  .gx .win.android{margin-top:36px}
+  .gx .win + .win{margin-top:16px}
+  .gx .win{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:36px;padding:28px 32px;border-radius:20px;background:#f6f7f6;border:1px solid var(--line)}
+  .gx .win .wi{width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+  .gx .win .t{flex:1 1 340px}
+  .gx .win h3{margin:0;font-size:20px;letter-spacing:-.02em}
+  .gx .win p{margin:4px 0 0;color:var(--muted);font-size:15px}
+  .gx .win .small{font-size:13.5px;margin-top:8px}
+  .gx .btn.dark{background:#101828;color:#fff;border-radius:999px;min-height:48px;padding:0 24px}
+  .gx .btn.dark:hover{background:#1d2939}
+  @media (max-width:900px){.gx{padding:64px 0}.gx .final{padding:56px 22px 130px}.gx .win{padding:24px}.gx .win .btn{width:100%;justify-content:center}}
+  .gx .reach{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:20px;padding:24px 32px;border-radius:20px;border:1px solid #bfe9d2;background:#f3fcf7}
+  .gx .reach .ci{width:48px;height:48px;border-radius:12px;background:#fff;border:1px solid #bfe9d2;display:grid;place-items:center;flex:none}
+  .gx .reach .t{flex:1 1 300px}
+  .gx .reach h3{margin:0;font-size:20px;letter-spacing:-.02em}
+  .gx .reach p{margin:4px 0 0;color:var(--muted);font-size:15px}
+  .gx .reach .mail{font-size:18px;font-weight:700;color:#027a48;text-decoration:underline;text-underline-offset:4px;word-break:break-all}
+  .gx .reach .mail:hover{color:#039855}
+  @media (max-width:900px){.gx .reach{padding:22px}}
+
+  /* ===== Theme v3: match the Vexel app (cream, ink outlines, hard shadows, Archivo) ===== */
+  :root{--bg:#fff6d6;--soft:#ffefb8;--line:#111;--ink:#111;--muted:#3d3a30;--green:#177a34;--green-dark:#0f5c26;--green-soft:#e3f5e7;
+    --red:#d90f2a;--red-dark:#b00c22;--red-soft:#ffe0e4;--blue:#1546d6;--blue-soft:#dce6ff;--amber:#ffb000;--amber-soft:#ffe7b0;
+    --hard:4px 4px 0 #111;--radius:6px;font-family:"Archivo","Segoe UI",system-ui,sans-serif;background:var(--bg)}
+  body{background:var(--bg)}
+  h1,h2,.hx h1,.brand,.cmp h3,.step::before{font-family:"Archivo Black","Archivo",system-ui,sans-serif;font-weight:400;letter-spacing:-.01em}
+  h3{font-weight:800}
+  a{color:var(--red-dark)}
+  header.top{background:rgba(255,246,214,.94);border-bottom:2px solid #111}
+  .brand .mark{width:30px;height:30px;border-radius:6px;background:var(--red);border:2px solid #111;box-shadow:2px 2px 0 #111;display:grid;place-items:center}
+  nav.links a{color:#111;font-weight:600}
+  .btn{border:2px solid #111;border-radius:6px;font-weight:800;box-shadow:var(--hard);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #111}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+  .btn.primary,.hx .btn.primary{background:var(--red);color:#fff;border-radius:6px;box-shadow:var(--hard)}
+  .btn.primary:hover,.hx .btn.primary:hover{background:var(--red-dark);transform:translate(-1px,-1px)}
+  .btn.ghost,.btn.dark,.gx .btn.dark{background:#fff;color:#111;border-radius:6px}
+  .btn.ghost:hover,.gx .btn.dark:hover{background:var(--amber-soft);border-color:#111}
+  /* hero */
+  .hx{background:var(--bg);font-family:inherit}
+  .hx .band{background:repeating-linear-gradient(110deg,var(--amber) 0 140px,#ffd24d 140px 280px);opacity:1;border-bottom:3px solid #111}
+  .hx .pill{background:#fff;border:2px solid #111;color:#111;border-radius:999px;box-shadow:2px 2px 0 #111}
+  .hx .pill i{background:var(--red)}
+  .hx .lead,.hx .note{color:var(--muted)}
+  .hx .wifi{border:2px solid #111;border-radius:6px;box-shadow:var(--hard);background:#fff}
+  .hx .wifi svg{color:var(--green)}
+  .hx .frame{border:3px solid #111;border-radius:8px;box-shadow:8px 8px 0 #111}
+  .hx .frame .bar{background:var(--amber-soft);border-bottom:2px solid #111}
+  .hx .frame .bar span{background:#111}
+  .hx .built{color:#111}.hx .built small{color:var(--muted)}
+  /* sections */
+  section.alt{background:#fff;border-top:2px solid #111;border-bottom:2px solid #111}
+  .kicker{color:var(--red)}
+  .sub,.req{color:var(--muted)}
+  .cmp{border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .cmp.bad{background:var(--red-soft);border-color:#111}
+  .cmp.good{background:var(--green-soft);border-color:#111;box-shadow:var(--hard)}
+  .cmp.bad h3{color:var(--red-dark)}.cmp.good h3{color:var(--green)}
+  .cmp li{color:#2b2920}
+  .cmp.bad li::before{background:var(--red);color:#fff}
+  .cmp.good li::before{background:var(--green);color:#fff}
+  .card,.step,.panel{background:#fff;border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .card p,.step p{color:#3d3a30}
+  .card .ic{background:var(--amber-soft);color:#111;border:2px solid #111;border-radius:6px}
+  .step::before{background:var(--red);color:#fff;border:2px solid #111;border-radius:6px}
+  .media,.opt-grid .media{border:2px solid #111;border-radius:var(--radius);box-shadow:6px 6px 0 #111}
+  .row p,.row ul,.opt-grid figcaption{color:#3d3a30}
+  .sports span{background:#fff;border:2px solid #111;color:#111;font-weight:600}
+  .tag.good{background:var(--green-soft);color:var(--green)}
+  /* closing */
+  .gx{background:var(--bg)}
+  .gx .final{background:#111;border:3px solid #111;border-radius:10px;box-shadow:8px 8px 0 var(--red)}
+  .gx .final::after{background:repeating-linear-gradient(110deg,var(--amber) 0 120px,#ffd24d 120px 240px);opacity:1}
+  .gx .final .btn.primary{box-shadow:4px 4px 0 #fff;border-color:#fff}
+  .gx .webreq{color:var(--muted)}
+  .gx .win{background:#fff;border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .gx .win .wi{border:2px solid #111;border-radius:6px}
+  .gx .reach{background:var(--amber-soft);border:2px solid #111;border-radius:var(--radius);box-shadow:var(--hard)}
+  .gx .reach .ci{border:2px solid #111;border-radius:6px}
+  .gx .reach .ci svg{stroke:#111}
+  .gx .reach .mail{color:#111}
+  .gx .reach .mail:hover{color:var(--red)}
+  footer{border-top:2px solid #111;color:#3d3a30}
+  footer a{color:#111}
+  .gx .final .btn.primary{border-radius:6px}
+  @media (max-width:900px){.hx .band{display:none}}
+  @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+  /* Closing panel: retro comic (red panel, halftone dots, starburst) */
+  .gx .final{background:var(--red);border:3px solid #111;border-radius:10px;box-shadow:10px 10px 0 #111;padding:84px 40px 76px;overflow:hidden}
+  .gx .final::after{content:"";left:0;right:0;top:0;bottom:0;height:auto;transform:none;opacity:.22;background:radial-gradient(#111 1.6px,transparent 1.8px) 0 0/14px 14px;-webkit-mask-image:linear-gradient(160deg,transparent 35%,#000 100%);mask-image:linear-gradient(160deg,transparent 35%,#000 100%)}
+  .gx .final h2{color:#fff;text-shadow:4px 4px 0 #111;-webkit-text-stroke:1.5px #111;paint-order:stroke fill;letter-spacing:-.01em}
+  .gx .final .lead2{color:#fff;font-weight:600}
+  .gx .final .btn.primary{background:var(--amber);color:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:6px}
+  .gx .final .btn.primary:hover{background:#ffc533;transform:translate(-1px,-1px);box-shadow:6px 6px 0 #111}
+  .gx .final .note2{color:#fff}
+  .gx .final .note2 span{opacity:.8}
+  .gx .final .burst{position:absolute;top:22px;right:30px;width:118px;height:118px;display:grid;place-items:center;transform:rotate(12deg);z-index:2}
+  .gx .final .burst::before{content:"";position:absolute;inset:0;background:#111;clip-path:polygon(50% 0,61% 18%,82% 9%,80% 31%,100% 38%,85% 54%,98% 73%,76% 76%,72% 98%,54% 86%,36% 100%,30% 78%,8% 80%,15% 60%,0 44%,19% 33%,14% 11%,36% 18%);transform:translate(4px,4px)}
+  .gx .final .burst::after{content:"";position:absolute;inset:0;background:var(--amber);clip-path:polygon(50% 0,61% 18%,82% 9%,80% 31%,100% 38%,85% 54%,98% 73%,76% 76%,72% 98%,54% 86%,36% 100%,30% 78%,8% 80%,15% 60%,0 44%,19% 33%,14% 11%,36% 18%)}
+  .gx .final .burst b{position:relative;z-index:1;font-family:"Archivo Black","Archivo",sans-serif;font-weight:400;font-size:22px;line-height:1;color:#111;text-align:center}
+  @media (max-width:700px){.gx .final{padding:96px 22px 56px}.gx .final .burst{width:92px;height:92px;top:14px;right:14px}.gx .final .burst b{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffb000" stroke="#111" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Vexel</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#look">See it</a>
+      <a href="#get">Get Vexel</a>
+      <a class="btn primary small" href="app/" data-goatcounter-click="try-free-nav" data-goatcounter-title="Try for free (top bar)">Try for free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hx">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hx-grid">
+        <div>
+          <span class="pill fu"><i></i>For open play, club nights and casual tournaments</span>
+          <h1 class="fu d1">Fair court rotation, without the arguments.</h1>
+          <p class="lead fu d2">Vexel decides who plays next so everyone gets equal games, fair waits and balanced teams, even when people arrive late, leave early or take a break.</p>
+          <div class="cta fu d3">
+            <a class="btn primary" href="app/" data-goatcounter-click="try-free-hero" data-goatcounter-title="Try for free (hero)">Try for free &rarr;</a>
+          </div>
+          <p class="note fu d3">No account · No credit card · Full experience</p>
+          <div class="wifi fu d4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5.5 12a10 10 0 0 1 13 0"/><path d="M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></svg><span><b>Works even if the Wi-Fi drops.</b> Once loaded, it keeps running.</span></div>
+        </div>
+        <div class="fu d2">
+          <div class="frame">
+            <div class="bar"><span></span><span></span><span></span><em>Vexel Web</em></div>
+            <img src="img/board.webp" width="1600" height="1000" alt="Vexel live board: three courts in play with balanced teams and an Up next list">
+          </div>
+        </div>
+      </div>
+      <div class="built">
+        <small>Built for</small><b>Pickleball</b><b>Badminton</b><b>Padel</b><b>Tennis</b><small>and any singles or doubles court sport</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <span class="kicker">The problem</span>
+      <h2>Open play is fun. Running it isn't.</h2>
+      <p class="sub">Paper lists and paddle stacks work until the gym gets busy.</p>
+      <div class="compare">
+        <div class="cmp bad">
+          <h3>Without Vexel</h3>
+          <ul>
+            <li><b>"Who's next?"</b>Someone has to keep track, and the host ends up refereeing the queue instead of playing.</li>
+            <li><b>Uneven games</b>Regulars quietly get more games, newcomers wait longer, and late arrivals throw the list off.</li>
+            <li><b>Lopsided matches</b>Strong players stack teams, and the same partners keep ending up together.</li>
+          </ul>
+        </div>
+        <div class="cmp good">
+          <h3>With Vexel</h3>
+          <ul>
+            <li><b>Vexel decides who's next</b>Everyone can see the order and why, so the host gets to play.</li>
+            <li><b>Equal games, fair waits</b>Whoever is furthest behind plays next, and late arrivals get their fair share.</li>
+            <li><b>Balanced teams, new partners</b>Skill levels keep matches close, and teammates are mixed every game.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>Built for hosts. Loved by players.</h2>
+      <p class="sub">Vexel handles the rotation; you just tap who won.</p>
+      <div class="features">
+        <div class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M4 6h16M4 18h16"/></svg></div>
+          <h3>Equal games for everyone</h3>
+          <p>Whoever is furthest behind their fair share plays next. Late arrivals get their share for the time they're there, and nobody sits out twice in a row when it can be avoided.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8l-3 6h6zM19 8l-3 6h6zM5 8h14"/></svg></div>
+          <h3>Balanced teams</h3>
+          <p>Skill levels A to E keep matches close. Don't know someone's level? Vexel learns it from who wins.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M11 8h5a2 2 0 0 1 2 2v3M13 16H8a2 2 0 0 1-2-2v-3"/></svg></div>
+          <h3>New partners, every game</h3>
+          <p>Vexel avoids putting the same teammates together again whenever it can, so everyone mixes.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg></div>
+          <h3>Singles, doubles, any format</h3>
+          <p>Timed games or play to a score. Doubles, singles or both, with singles offered automatically when a few players would otherwise wait.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>TV display for players</h3>
+          <p>Plug in a TV or projector: everyone sees the courts, who's next and the time left, without crowding the host.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>Keeps working if the internet drops</h3>
+          <p>Open Vexel once and it keeps running even if the Wi-Fi gets cut mid-session. No account needed. Everything is saved as you go, every action can be undone, and you can export a spreadsheet to finish on paper anytime.</p>
+        </div>
+        <div class="card" style="grid-column:1/-1">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+          <h3>DUPR-ready for pickleball</h3>
+          <p>Add players' DUPR IDs once, record full scores, and export a file ready for DUPR's club upload (Import Matches via CSV). Side-out or rally scoring. Short-handed and unscored games are left out automatically.</p>
+        </div>
+      </div>
+      <div class="sports">
+        <span>Pickleball</span><span>Badminton</span><span>Padel</span><span>Tennis</span><span>Any singles or doubles court sport</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="look" class="alt">
+    <div class="wrap">
+      <h2>See it in action</h2>
+      <p class="sub">Real screens from the app.</p>
+      <div class="gallery">
+        <div class="row">
+          <div class="media"><img loading="lazy" src="img/proposal.webp" width="1600" height="1000" alt="Proposed games with team strengths and the waiting list"></div>
+          <div>
+            <h3>Check the next round, then start</h3>
+            <p>Vexel proposes the next games. You can swap players, switch a court to singles or lock a match before it starts.</p>
+            <ul><li>Team strength shown as numbers ("7.8 vs 7.0")</li><li>Re-generate with one click</li></ul>
+          </div>
+        </div>
+        <div class="row flip">
+          <div class="media narrow"><img loading="lazy" src="img/upnext.webp" width="425" height="790" alt="Up next panel with games played, games sat out and games behind"></div>
+          <div>
+            <h3>Everyone can see why they're next</h3>
+            <p>The Up next list shows games played, games sat out and how far behind each player is. The order is clearly fair, so nobody has to argue about it.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="media"><img loading="lazy" src="img/tv.webp" width="1600" height="900" alt="TV display showing courts, teams and the Up next list"></div>
+          <div>
+            <h3>A TV screen for the whole gym</h3>
+            <p>Large, readable from across the hall: courts, teams, time left and who's up next.</p>
+          </div>
+        </div>
+        <div class="row flip">
+          <div class="media"><img loading="lazy" src="img/players.webp" width="1600" height="1000" alt="Players list with skill levels A to E"></div>
+          <div>
+            <h3>Check-in and skill levels in seconds</h3>
+            <p>Add players, paste a whole list, set skill levels from A (strongest) to E (beginner), pause someone for a break or mark them as left.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="options">
+        <h3>Tap any player for more options</h3>
+        <p class="sub">Injury, early exit or a quick break: handle it in a couple of taps, even in the middle of a game.</p>
+        <div class="opt-grid">
+          <figure>
+            <div class="media"><img loading="lazy" src="img/menu.webp" width="581" height="544" alt="Menu on a player: Substitute, Leave now, Pause now, Player details"></div>
+            <figcaption><b>Player menu</b>Tap a name on a court: substitute, leave now, pause now or see details.</figcaption>
+          </figure>
+          <figure>
+            <div class="media"><img loading="lazy" src="img/substitute.webp" width="700" height="846" alt="Substitute dialog with the next player in line suggested"></div>
+            <figcaption><b>Substitute mid-game</b>Vexel suggests who's next in line, or you pick anyone. The player coming off goes back to waiting, or leaves or takes a break.</figcaption>
+          </figure>
+          <figure>
+            <div class="media"><img loading="lazy" src="img/leave.webp" width="700" height="601" alt="Leaving now dialog: bring in a substitute, play on short-handed, or cancel the game"></div>
+            <figcaption><b>Someone has to leave?</b>Bring in a substitute, play on short-handed or cancel the game. It counts for whoever plays more than half of it.</figcaption>
+          </figure>
+          <figure>
+            <div class="media tall"><img loading="lazy" src="img/drawer.webp" width="550" height="1000" alt="Player details: games, sat out, wins and losses, level and actions"></div>
+            <figcaption><b>Player details</b>Games played, time sat out, wins and losses, skill level, and "Why is this player here in the line?"</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap center">
+      <h2>Up and running in a minute</h2>
+      <p class="sub">No account, no credit card, no setup calls.</p>
+      <div class="steps" style="text-align:left">
+        <div class="step"><h3>Open Vexel</h3><p>Try it in your browser: nothing to install and no account. Add it to your home screen and it works like an app.</p></div>
+        <div class="step"><h3>Set up the session</h3><p>Pick the sport, the number of courts and the time. Add or check in your players.</p></div>
+        <div class="step"><h3>Press start</h3><p>Vexel fills the courts. When a game ends, tap who won and the next game is ready.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" class="gx">
+    <div class="wrap">
+      <div class="final">
+        <span class="burst" aria-hidden="true"><b>FREE!</b></span>
+        <h2>Try Vexel at your next session.</h2>
+        <p class="lead2">Vexel is free while in beta. Open it in your browser and run your night.</p>
+        <a class="btn primary" href="app/" data-goatcounter-click="try-free-bottom" data-goatcounter-title="Try for free (bottom)">Try for free &rarr;</a>
+        <p class="note2"><b>No account</b><span>·</span><b>No credit card</b><span>·</span><b>Full experience</b></p>
+      </div>
+      <p class="webreq"><b>Vexel Web</b> works in any modern browser on a Mac, iPad, iPhone, Android, Chromebook or PC. <b>Open it once with internet and it keeps working even if the Wi-Fi or internet gets cut.</b> For the best experience, add it to your Dock or home screen (Safari: Share → Add to Dock / Add to Home Screen; Chrome: Install app). Your sessions stay in that browser on that device, so download a backup from Settings now and then.</p>
+
+      <div class="win android">
+        <div class="wi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <div class="t">
+          <h3>Vexel for Android</h3>
+          <p>Coming soon to Google Play. Want it first? Join the test group: send us the Gmail address you use on your Android phone and we'll send you an invite.</p>
+        </div>
+        <a class="btn primary" href="mailto:playvexel@gmail.com?subject=Vexel%20Android%20tester&amp;body=Please%20add%20me%20to%20the%20Vexel%20Android%20test.%20My%20Gmail%3A%20" data-goatcounter-click="android-tester" data-goatcounter-title="Join the Android test">Join the Android test</a>
+      </div>
+
+      <div class="reach">
+        <div class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#027a48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div class="t">
+          <h3>Get in touch</h3>
+          <p>Feedback, suggestions or business enquiries? We read every email.</p>
+        </div>
+        <a class="mail" href="mailto:playvexel@gmail.com" data-goatcounter-click="email" data-goatcounter-title="Email playvexel@gmail.com">playvexel@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Vexel · <a href="mailto:playvexel@gmail.com">playvexel@gmail.com</a> · We count visits anonymously, no cookies.</span>
+    <span><a href="app/">Try for free</a> · <a href="#features">Features</a> · <a href="privacy/">Privacy</a></span>
+  </div>
+</footer>
+
+<script data-goatcounter="https://clisdan.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
