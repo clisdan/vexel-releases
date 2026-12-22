@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="img/board.webp" width="900" alt="Vexel court board">
+  <img src="site/img/live-board.webp" width="900" alt="Vexel court board">
 </p>
 
 Vexel decides who plays next, so everyone gets **equal games, fair waits and balanced teams**, even when people arrive late, leave early or take a break. You just tap who won.
@@ -52,12 +52,12 @@ Vexel decides who plays next, so everyone gets **equal games, fair waits and bal
 
 <table>
   <tr>
-    <td width="50%"><img src="img/proposal.webp" alt="Next round proposal"><br><b>Check the next round, then start.</b> Swap players, switch a court to singles or lock a match. Team strength shown as numbers ("7.8 vs 7.0").</td>
-    <td width="50%"><img src="img/tv.webp" alt="TV display"><br><b>A TV screen for the whole gym.</b> Courts, teams, time left and who's up next, readable from across the hall.</td>
+    <td width="50%"><img src="site/img/next-game.webp" alt="Next on Court 3, ready to start"><br><b>Check the next round, then start.</b> Swap players, switch a court to singles or lock a match. See how even the teams are, or tap Shuffle for another lineup.</td>
+    <td width="50%"><img src="site/img/tv-screen.webp" alt="TV display"><br><b>A TV screen for the whole gym.</b> Courts, teams, time left and who's up next, readable from across the hall.</td>
   </tr>
   <tr>
-    <td><img src="img/players.webp" alt="Players and check-in"><br><b>Check-in in seconds.</b> Add players, paste a whole list, set skill levels, pause someone or mark them as left.</td>
-    <td><img src="img/setup.webp" alt="Session setup"><br><b>Set up in a minute.</b> Pick the sport, courts and time. Vexel does the rest.</td>
+    <td><img src="site/img/check-in.webp" alt="Players and check-in"><br><b>Check-in in seconds.</b> Add players, paste a whole list, set skill levels, pause someone or mark them as left.</td>
+    <td><img src="img/session-setup.webp" alt="Session setup"><br><b>Set up in a minute.</b> Pick the sport, courts and time. Vexel does the rest.</td>
   </tr>
 </table>
 
@@ -65,13 +65,13 @@ Vexel decides who plays next, so everyone gets **equal games, fair waits and bal
 
 <table>
   <tr>
-    <td width="33%"><img src="img/menu.webp" alt="Player menu"><br><b>Player menu.</b> Substitute, leave now, pause now or see details.</td>
-    <td width="33%"><img src="img/substitute.webp" alt="Substitute mid-game"><br><b>Substitute mid-game.</b> Vexel suggests who's next in line, or you pick anyone.</td>
-    <td width="33%"><img src="img/leave.webp" alt="Player leaving"><br><b>Someone has to leave?</b> Sub in, play on short-handed or cancel the game.</td>
+    <td width="33%"><img src="site/img/player-menu.webp" alt="Player menu"><br><b>Player menu.</b> Substitute, last game, take a break, leave now or see details.</td>
+    <td width="33%"><img src="site/img/substitute-player.webp" alt="Substitute mid-game"><br><b>Substitute mid-game.</b> Vexel suggests who's next in line, or you pick anyone.</td>
+    <td width="33%"><img src="site/img/leaving-now.webp" alt="Player leaving"><br><b>Someone has to leave?</b> Sub in, play on short-handed or cancel the game.</td>
   </tr>
   <tr>
-    <td><img src="img/upnext.webp" alt="Up next list"><br><b>Up next.</b> Games played, games sat out and how far behind each player is. Clearly fair.</td>
-    <td><img src="img/drawer.webp" alt="Player details" width="200"><br><b>Player details.</b> Games, wins, losses, skill level and why they're where they are in line.</td>
+    <td><img src="site/img/coming-up.webp" alt="Coming up and the waiting list"><br><b>Coming up.</b> The next games, with a green dot for players on a court right now. The waiting list shows games played and games sat out. Clearly fair.</td>
+    <td><img src="site/img/player-details.webp" alt="Player details" width="200"><br><b>Player details.</b> Games played, games sat out, wins and losses, skill level, and whether they are getting a fair share of games.</td>
     <td></td>
   </tr>
 </table>
